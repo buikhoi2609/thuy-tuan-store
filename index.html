@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý bán hàng</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>THUY TUAN STORE</h2>
+
+        <ul>
+        <li class="nav-item active" data-target="view-products">Quản lý sản phẩm</li>
+            <li class="nav-item" data-target="view-categories">Quản lý danh mục</li>
+            <li class="nav-item" data-target="view-suppliers">Quản lý nhà cung cấp</li>
+            <li class="nav-item" data-target="view-orders">Quản lý đơn hàng</li>
+        </ul>
+    </div>
+
+    <div class="main">
+
+        <header class="header-top">
+        <div>
+                <h1 id="pageTitle">Quản lý sản phẩm</h1>
+                <p id="pageSubtitle">Hệ thống quản lý bán hàng cửa hàng đồ gia dụng</p>
+            </div>
+
+            <div class="user-box">
+                <span id="userName"></span>
+                <button type="button" class="btn-logout" id="btnLogout">Đăng xuất</button>
+            </div>
+        </header>
+
+        <!-- 1. GIAO DIỆN SẢN PHẨM -->
+        <div id="view-products" class="page-view active">
+            <section class="toolbar">
+                <input type="text" id="searchProduct" placeholder="Tìm kiếm sản phẩm...">
+                <button type="button" class="btn-add" onclick="openForm()">+ Thêm sản phẩm</button>
+            </section>
+
+            <section class="table-container">
+                <h2>Danh sách sản phẩm</h2>
+                <p id="messageProduct"></p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã SP</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Mã DM</th>
+                            <th>Đơn vị</th>
+                            <th>Giá nhập</th>
+                            <th>Giá bán</th>
+                            <th>Số lượng</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productList">
+                        <tr><td colspan="9">Đang tải dữ liệu...</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+
+        <!-- 2. GIAO DIỆN DANH MỤC -->
+        <div id="view-categories" class="page-view" style="display: none;">
+            <section class="toolbar">
+                <input type="text" id="searchCategory" placeholder="Tìm kiếm danh mục...">
+                <button type="button" class="btn-add" onclick="openCategoryModal()">+ Thêm danh mục</button>
+            </section>
+
+            <section class="table-container">
+                <h2>Danh sách danh mục</h2>
+                <p id="messageCategory"></p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã DM</th>
+                            <th>Tên danh mục</th>
+                            <th>Mô tả</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="categoryList">
+                        <tr><td colspan="5">Nhấn để tải hoặc xem danh sách danh mục...</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+
+        <!-- 3. GIAO DIỆN NHÀ CUNG CẤP -->
+        <div id="view-suppliers" class="page-view" style="display: none;">
+            <section class="toolbar">
+                <input type="text" id="searchSupplier" placeholder="Tìm kiếm nhà cung cấp...">
+                <button type="button" class="btn-add" onclick="openSupplierModal()">+ Thêm nhà cung cấp</button>
+            </section>
+
+            <section class="table-container">
+                <h2>Danh sách nhà cung cấp</h2>
+                <p id="messageSupplier"></p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã NCC</th>
+                            <th>Tên nhà cung cấp</th>
+                            <th>Số điện thoại</th>
+                            <th>Email</th>
+                            <th>Địa chỉ</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="supplierList">
+                        <tr><td colspan="6">Nhấn để tải hoặc xem danh sách nhà cung cấp...</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+
+        <!-- 4. GIAO DIỆN ĐƠN HÀNG -->
+        <div id="view-orders" class="page-view" style="display: none;">
+            <section class="toolbar">
+                <input type="text" id="searchOrder" placeholder="Tìm mã đơn hoặc khách hàng...">
+                <button type="button" class="btn-add" onclick="openOrderModal()">+ Tạo đơn hàng</button>
+            </section>
+
+            <section class="table-container">
+                <h2>Danh sách đơn hàng</h2>
+                <p id="messageOrder"></p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã ĐH</th>
+                            <th>Khách hàng</th>
+                            <th>Số điện thoại</th>
+                            <th>Ngày tạo</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderList">
+                        <tr><td colspan="7">Nhấn để tải hoặc xem danh sách đơn hàng...</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+
+    </div>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
